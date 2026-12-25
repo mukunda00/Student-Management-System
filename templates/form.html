@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ "Edit" if student else "Add" }} Student</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container narrow">
+    <h1>{{ "Edit" if student else "Add" }} Student</h1>
+    {% with messages = get_flashed_messages() %}
+      {% for message in messages %}<p class="notice">{{ message }}</p>{% endfor %}
+    {% endwith %}
+    <form method="post">
+      <label>Name</label>
+      <input name="name" required value="{{ student.name if student else '' }}">
+      <label>Email</label>
+      <input type="email" name="email" required value="{{ student.email if student else '' }}">
+      <label>Course</label>
+      <input name="course" required value="{{ student.course if student else '' }}">
+      <label>Year</label>
+      <input name="year" required placeholder="e.g. 3rd Year" value="{{ student.year if student else
+          '' }}">
+      <button type="submit">Save</button>
+      <a class="cancel" href="{{ url_for('index') }}">Cancel</a>
+    </form>
+  </main>
+</body>
+</html>
